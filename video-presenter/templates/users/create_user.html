@@ -1,0 +1,12 @@
+{% extends 'partials/base.html' %}
+{% block title %}User Creation{% endblock %}
+{% block content %}
+    <h1>Bine ati venit in zona clientilor</h1>
+    <p>Daca nu aveti cont va rugam sa va creati altfel va rugam sa va logati</p>
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Create User</button>
+    </form>
+
+{% endblock %}

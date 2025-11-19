@@ -1,0 +1,15 @@
+{% extends 'partials/base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+    <p>
+
+    </p>
+
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Login</button>
+    <a href="{% url 'create_user' %}" class="btn btn-danger">Sing Up</a>
+    <a href="{% url 'password_reset' %}" class="btn btn-danger">Reset Password</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'partials/base.html' %}
+
+{% block title %} Sava Paul Videograf {% endblock %}
+{% block content %}
+    <style>
+        body {
+            background-image: url("/static/background/paul1.jpg"); opacity: 85%;
+
+        }
+    </style>
+    <body>
+    <marquee style="font-size: 100px;   font-family: 'Verdana';   color: crimson ">Sava Paul Videograf</marquee>
+    {% include 'partials/carusel.html' %}
+    </body>
+{% endblock %}

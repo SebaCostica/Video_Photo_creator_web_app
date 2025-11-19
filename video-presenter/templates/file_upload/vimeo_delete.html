@@ -1,0 +1,11 @@
+{% extends 'partials/base.html' %}
+{% block title %}Sterge Link{% endblock %}
+{% block content %}
+    <h1>Sunteti sigura ca doriti sa stergeti linkul {{ link.link_vimeo }}</h1>
+        <form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'vimeo_links' %}" class="btn btn-secondary">Renunta</a>
+    </form>
+{% endblock %}

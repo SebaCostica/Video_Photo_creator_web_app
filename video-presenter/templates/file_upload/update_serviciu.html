@@ -1,0 +1,15 @@
+{% extends 'partials/base.html' %}
+{% block title %}Update Serviciu{% endblock %}
+{% block content %}
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-danger">
+        Update Info
+    </button>
+    <a href="{% url 'list_service' %}" class="btn btn-secondary">
+        Cancel
+    </a>
+
+    </form>
+{% endblock %}

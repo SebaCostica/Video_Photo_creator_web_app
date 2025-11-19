@@ -1,0 +1,30 @@
+{% extends 'partials/base.html' %}
+{% block title %}Lista Servicii{% endblock %}
+{% block content %}
+    <table class="table">
+        <thead>
+           <tr>
+               <th>Nume</th>
+               <th>Descriere</th>
+               <th>Poza</th>
+               <th>Promovat</th>
+               <th>Actions</th>
+           </tr>
+        </thead>
+        <tbody>
+        {% for serviciu in servicii %}
+            <tr>
+                <td>{{ serviciu.name }}</td>
+                <td>{{ serviciu.short_description }}</td>
+                <td>{{ serviciu.image }}</td>
+                <td>{{ serviciu.promoted }}</td>
+                <td>
+                    <a href="{% url 'update_serviciu' serviciu.id %}" class="btn btn-primary">Update</a>
+                    <a href="{% url 'delete_serviciu' serviciu.id %}" class="btn btn-danger">Sterge</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+{% endblock %}

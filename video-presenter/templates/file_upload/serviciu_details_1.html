@@ -1,0 +1,30 @@
+{% extends 'partials/base.html' %}
+{% block title %}Detalii Serviciu{% endblock %}
+{% block content %}
+    <h1 style="position: center">{{ serviciu.name }}</h1>
+    <h3>{{ serviciu.description }}</h3>
+    {% for link in links %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <div class="card">
+                <p> linkul este:{{ serviciu.vimeolinks_set }}</p>
+{#                <iframe src="https://player.vimeo.com/video/{{link.serviciu}}" width="640" height="360" }#}
+{#                        frameborder="2" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>#}
+
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+        {#    <div class="card text-white bg-primary mb-3" style="max-width: 100%;">#}
+        {##}
+        {#        <div class="card-body">#}
+        {#            <h5 class="card-title">{{ serviciu.name }}</h5>#}
+        {#            <p class="card-text"> {{ serviciu.description }} </p>#}
+        {#            <iframe src="https://player.vimeo.com/video/597105804" width="640" height="360"#}
+        {#                    frameborder="2" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen ></iframe>#}
+        {# TODO: div class row card bootstrap un video un card #}
+        {#        </div>#}
+        {##}
+        {#    </div>#}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'partials/base.html' %}
+{% block title %}
+    Managemet Fisiere
+{% endblock %}
+{% block content %}
+    {% if files %}
+
+
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th>
+                    Nume Fisier
+                </th>
+                <th>
+                    Upload Date
+                </th>
+                <th>
+                    Disabled Date
+                </th>
+                <th>Availability</th>
+            </tr>
+            <tbody>
+
+            {% for file in files %}
+                <tr>
+                    {% if file.availability <= 0 %}
+                        <td> Valabilitatea linkul de download a expirat contactati creatorul </td>
+                    {% else %}
+                        <td><a href="{{ file.file.url }}" download="">{{ file.file_name }}</a></td>
+                    {% endif %}
+                    <td>{{ file.upload_date }}</td>
+                    <td>{{ file.visibility_date }}</td>
+                    {#                    <td>{{ file.visibility_date | timeuntil}}</td>#}
+                    <td>{{ file.availability }}</td>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+            </thead>
+
+        </table>
+
+
+    {% else %}
+        <p> You will be receiving an email when your order is ready to download</p>
+    {% endif %}
+{% endblock %}

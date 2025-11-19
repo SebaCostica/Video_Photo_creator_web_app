@@ -1,0 +1,11 @@
+{% extends 'partials/base.html' %}
+{% block title %}Sterge Serviciu{% endblock %}
+{% block content %}
+        <p>Sunteti sigur ca doriti sa stergeti: {{ serviciu.name }}  ?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger"> Sterge </button>
+        <a href="{% url 'list_service' %}" class="btn btn-dark">Cancel</a>
+    </form>
+
+{% endblock %}

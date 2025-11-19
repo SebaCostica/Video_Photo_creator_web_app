@@ -1,0 +1,37 @@
+{% extends 'partials/base.html' %}
+{% block title %}Uploads Management{% endblock %}
+{% block content %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Nume Fisier</th>
+            <th>Data Upload</th>
+            <th>Disbale Date</th>
+            <th>Assigned UseR</th>
+            <th>Availability</th>
+            <th>Token</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for file_upload in file_uploads %}
+
+            <tr>
+                <td>{{ file_upload.file }}</td>
+                <td>{{ file_upload.upload_date }}</td>
+                <td>{{ file_upload.visibility_date }}</td>
+                <td>{{ file_upload.assigned_user }}</td>
+                <td>{{ file_upload.visibility_date | timeuntil }}</td>
+                <td>{{ file_upload.token }}</td>
+
+                <td>
+                    <a class="btn btn-danger" href="{% url 'delete_file' file_upload.id %}">Delete</a>
+                    <a class="btn btn-primary" href="{% url 'update_file_upload' file_upload.id %}">Update</a>
+
+                </td>
+            </tr>
+        {% endfor %}
+
+        </tbody>
+    </table>
+{% endblock %}

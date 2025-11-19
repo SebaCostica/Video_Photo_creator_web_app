@@ -1,0 +1,27 @@
+{% extends 'partials/base.html' %}
+{% block title %}Vimeo Links{% endblock %}
+{% block content %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Link</th>
+                <th>Serviciu</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for link in links %}
+            <tr>
+                <td>{{ link.link_vimeo }}</td>
+                <td>{{ link.serviciu }}</td>
+                <td>
+                    <a href="{% url 'vimeo_delete' link.id  %}" class="btn btn-danger">Sterge</a>
+                </td>
+            </tr>
+        {% endfor %}
+
+
+
+        </tbody>
+    </table>
+{% endblock %}

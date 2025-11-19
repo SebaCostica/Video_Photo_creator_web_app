@@ -1,0 +1,16 @@
+{% extends 'partials/base.html' %}
+{% block title %}Download File{% endblock %}
+{% block content %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fisierul dumneavoastra</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="{{ file.file.url }}" download="">{{ file.file.name }}</a></td>
+            </tr>
+        </tbody>
+    </table>
+{% endblock %}

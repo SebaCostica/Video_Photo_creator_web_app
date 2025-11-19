@@ -1,0 +1,36 @@
+{% extends 'partials/base.html' %}
+{% block title %}List Users{% endblock %}
+{% block content %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>
+                Nume Utilizator
+            </th>
+            <th>
+                Nume si Prenume
+            </th>
+            <th>
+                Telefon
+            </th>
+            <th>
+                Adresa email
+            </th>
+        </tr>
+        </thead>
+        {% if user.group == Client %}
+            {% for user in all_users %}
+
+                <tbody>
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.first_name }} {{ user.last_name }}</td>
+                    <td>{{ user.phone }}</td>
+                    <td>{{ user.email }}</td>
+                </tr>
+
+                </tbody>
+            {% endfor %}
+        {% endif %}
+    </table>
+{% endblock %}

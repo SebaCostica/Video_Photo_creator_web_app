@@ -1,0 +1,11 @@
+{% extends 'partials/base.html' %}
+{% block title %}Delete File{% endblock %}
+{% block content %}
+    <h3>Sunte-ti sigur ca doriti sa stergeti acest fisier</h3>
+    <form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{% url 'creator_upload_list' %}" class="btn btn-secondary">Renunta</a>
+    </form>
+{% endblock %}

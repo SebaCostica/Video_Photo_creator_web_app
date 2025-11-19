@@ -1,0 +1,10 @@
+{% extends 'partials/base.html' %}
+{% block title %}Detalii Utilizatpr{% endblock %}
+{% block content %}
+
+        <h1>Detalii Utilizator: {{ user.get_full_name }}</h1>
+        <p>Email: {{ user.email }}</p>
+        <p>Telefon: {{ user.phone }}</p>
+        <a type="submit" href="{% url 'user_update' user.id %}" class="btn btn-primary">Schimba detalii</a>
+
+{% endblock %}
